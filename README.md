@@ -23,10 +23,20 @@ El caso de uso es la persona que contesta el teléfono en la academia y
 repite las mismas respuestas todos los días.
 
 ```
-python asistente_temario.py consulta datos/temario_ejemplo.pdf "¿cuál es la estatura mínima?"
+$ python asistente_temario.py consulta datos/temario_ejemplo.pdf "cual es la estatura minima"
+
+La estatura mínima, medida sin calzado, es de 1,65 metros para hombres y 1,58
+metros para mujeres. Para aspirantes indígenas, afroecuatorianos y montubios
+acreditados es de 1,60 metros para hombres y 1,54 metros para mujeres.
+
+Fuente: página 2
+Cita:   "Artículo 3. Estatura. La estatura mínima, medida sin calzado, es de 1,65
+metros para hombres y 1,58 metros para mujeres."
 ```
 
-<!-- TODO: pegar aquí la salida REAL de este comando -->
+La pregunta se escribió sin tildes ni signos, como se teclea en un
+teléfono, y la respuesta incluye los dos casos que trae el documento. La
+cita se comprobó contra el texto de la página 2 antes de mostrarse.
 
 Cuando el documento no trae el dato, lo dice:
 
@@ -250,9 +260,36 @@ días hábiles"). Estas últimas son discutibles, pero se decidió ser
 estrictos: es preferible regenerar el examen que dejar pasar una opción
 que el aspirante pueda descartar por la unidad.
 
-La validación solo cubre la unidad: no sabe si "11
-min 30 s" es un tiempo plausible para 2.400 m. Eso sigue dependiendo de la
-instrucción y de la revisión del instructor.
+**Resultado.** Con la instrucción corregida se generó un simulacro nuevo de
+20 preguntas con el modelo real. Pasó la validación de unidades a la
+primera, sin ningún rechazo, y la revisión manual de las 20 preguntas
+confirmó que todas tienen opciones coherentes. Antes y después de las
+mismas preguntas:
+
+| Pregunta | Antes | Después |
+|---|---|---|
+| Carrera de 2.400 m (hombres) | 14 min 30 s / 12 min 30 s / **40 segundos** / **30 segundos** | 11 min 30 s / 12 min 30 s / 13 min 30 s / 14 min 30 s |
+| Flexiones de pecho en 1 minuto (mujeres) | 20 / 30 / 35 repeticiones / **30 segundos** | 30 / 25 / 35 / 20 repeticiones |
+| Duración del período de formación | 24 meses / **5 años** / **48 horas** / **15 días calendario** | 24 / 18 / 30 / 36 meses |
+
+En la pregunta sobre la estatura mínima de mujeres de pueblos y
+nacionalidades, las opciones son 1,54 / **1,56** / 1,60 / 1,58 metros. Tres
+son cifras reales del documento, pero **1,56 metros no aparece en él**: el
+modelo lo inventó a propósito para completar cuatro opciones, siguiendo la
+regla de preferir un valor cercano y plausible antes que una cifra real con
+otra unidad. Lo mismo pasa con la carrera: "11 min 30 s" y "13 min 30 s"
+no están en el documento.
+
+Esto tiene un costo: ahora muchos distractores son valores inventados en
+lugar de cifras reales del documento. Un aspirante que reconoce las cifras
+del temario puede descartar "1,56 metros" solo porque no le suena, sin
+saber a qué caso corresponde cada estatura. Aun así es un defecto mucho
+menor que el anterior: ninguna opción se descarta por la unidad, y para
+hacerlo hay que haber estudiado el documento.
+
+La validación solo cubre la unidad: no sabe si "11 min 30 s" es un tiempo
+plausible para 2.400 m. Eso sigue dependiendo de la instrucción y de la
+revisión del instructor.
 
 ## Instalación y uso
 
