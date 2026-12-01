@@ -42,7 +42,7 @@ página 2 antes de mostrarse.
 Cuando el documento no trae el dato, lo dice en vez de inventarlo:
 
 ```
-python asistente_temario.py consulta datos/temario_ejemplo.pdf "¿cuánto es el sueldo durante la formación?"
+python asistente_temario.py consulta datos/temario_ejemplo.pdf "cuanto es el sueldo durante la formacion"
 ```
 
 Salida real:
