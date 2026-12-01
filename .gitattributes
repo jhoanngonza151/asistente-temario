@@ -1,0 +1,2 @@
+# Los PDF son binarios: git no debe convertir sus saltos de línea
+*.pdf binary
