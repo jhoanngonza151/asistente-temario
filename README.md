@@ -25,8 +25,8 @@ repite las mismas respuestas todos los días.
 ```
 $ python asistente_temario.py consulta datos/temario_ejemplo.pdf "cual es la estatura minima"
 
-La estatura mínima, medida sin calzado, es de 1,65 metros para hombres y 1,58
-metros para mujeres. Para aspirantes indígenas, afroecuatorianos y montubios
+La estatura minima, medida sin calzado, es de 1,65 metros para hombres y 1,58
+metros para mujeres. Para aspirantes indigenas, afroecuatorianos y montubios
 acreditados es de 1,60 metros para hombres y 1,54 metros para mujeres.
 
 Fuente: página 2
