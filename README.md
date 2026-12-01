@@ -23,28 +23,34 @@ El caso de uso es la persona que contesta el teléfono en la academia y
 repite las mismas respuestas todos los días.
 
 ```
-$ python asistente_temario.py consulta datos/temario_ejemplo.pdf "cual es la estatura minima"
-
-La estatura minima, medida sin calzado, es de 1,65 metros para hombres y 1,58
-metros para mujeres. Para aspirantes indigenas, afroecuatorianos y montubios
-acreditados es de 1,60 metros para hombres y 1,54 metros para mujeres.
-
-Fuente: página 2
-Cita:   "Artículo 3. Estatura. La estatura mínima, medida sin calzado, es de 1,65
-metros para hombres y 1,58 metros para mujeres."
+python asistente_temario.py consulta datos/temario_ejemplo.pdf "cual es la estatura minima"
 ```
 
-La pregunta se escribió sin tildes ni signos, como se teclea en un
-teléfono, y la respuesta incluye los dos casos que trae el documento. La
-cita se comprobó contra el texto de la página 2 antes de mostrarse.
+Salida real:
 
-Cuando el documento no trae el dato, lo dice:
+```
+La estatura mínima, medida sin calzado, es de 1,65 metros para hombres y 1,58 metros para mujeres. Para aspirantes indígenas, afroecuatorianos y montubios acreditados es de 1,60 metros para hombres y 1,54 metros para mujeres.
+
+Fuente: página 2
+Cita:   "La estatura mínima, medida sin calzado, es de 1,65 metros para hombres y 1,58 metros para mujeres."
+```
+
+La respuesta incluye los dos casos que trae el documento (general y
+pueblos y nacionalidades). La cita se comprobó contra el texto de la
+página 2 antes de mostrarse.
+
+Cuando el documento no trae el dato, lo dice en vez de inventarlo:
 
 ```
 python asistente_temario.py consulta datos/temario_ejemplo.pdf "¿cuánto es el sueldo durante la formación?"
 ```
 
-<!-- TODO: pegar aquí la salida REAL de este comando -->
+Salida real:
+
+```
+No encontré esa información en el documento.
+El documento no trae información sobre el sueldo durante la formación. Solo menciona que la formación dura 24 meses y que el estado civil debe mantenerse durante todo ese período.
+```
 
 ### Modo 2: simulacro
 
